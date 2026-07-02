@@ -58,6 +58,7 @@ import org.onebusaway.transit_data.model.service_alerts.ServiceAlertBean;
 import org.onebusaway.transit_data.model.service_alerts.SituationAffectsBean;
 import org.onebusaway.transit_data.model.service_alerts.SituationConsequenceBean;
 import org.onebusaway.transit_data.model.service_alerts.TimeRangeBean;
+import org.onebusaway.transit_data.model.trips.TimepointPredictionBean;
 import org.onebusaway.transit_data.model.trips.TripBean;
 import org.onebusaway.transit_data.model.trips.TripDetailsBean;
 import org.onebusaway.transit_data.model.trips.TripStatusBean;
@@ -596,6 +597,20 @@ public class BeanFactoryV2 {
     bean.setOccupancyCount(tripStatus.getOccupancyCount());
     bean.setOccupancyCapacity(tripStatus.getOccupancyCapacity());
     bean.setVehicleFeatures(tripStatus.getVehicleFeatures());
+
+    if (tripStatus.getTimepointPredictions() != null && !tripStatus.getTimepointPredictions().isEmpty()) {
+      List<TimepointPredictionV2Bean> timepointPredictions = new ArrayList<TimepointPredictionV2Bean>();
+      for (TimepointPredictionBean tpb : tripStatus.getTimepointPredictions()) {
+        TimepointPredictionV2Bean v2 = new TimepointPredictionV2Bean();
+        v2.setTimepointId(tpb.getTimepointId());
+        v2.setTripId(tpb.getTripId());
+        v2.setStopSequence(tpb.getStopSequence());
+        v2.setTimepointPredictedArrivalTime(tpb.getTimepointPredictedArrivalTime());
+        v2.setTimepointPredictedDepartureTime(tpb.getTimepointPredictedDepartureTime());
+        timepointPredictions.add(v2);
+      }
+      bean.setTimepointPredictions(timepointPredictions);
+    }
 
     List<ServiceAlertBean> situations = tripStatus.getSituations();
     if (situations != null && !situations.isEmpty()) {

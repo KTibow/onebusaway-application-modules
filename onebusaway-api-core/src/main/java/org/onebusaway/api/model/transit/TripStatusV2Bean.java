@@ -96,6 +96,8 @@ public final class TripStatusV2Bean implements Serializable {
 
   private List<String> vehicleFeatures;
 
+  private List<TimepointPredictionV2Bean> timepointPredictions;
+
   public String getActiveTripId() {
     return activeTripId;
   }
@@ -321,5 +323,13 @@ public final class TripStatusV2Bean implements Serializable {
 
   public List<String> getVehicleFeatures() {
     return vehicleFeatures;
+  }
+
+  public List<TimepointPredictionV2Bean> getTimepointPredictions() {
+    return timepointPredictions;
+  }
+
+  public void setTimepointPredictions(List<TimepointPredictionV2Bean> timepointPredictions) {
+    this.timepointPredictions = timepointPredictions;
   }
 }
