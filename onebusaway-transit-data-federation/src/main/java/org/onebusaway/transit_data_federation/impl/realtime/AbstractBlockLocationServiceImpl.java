@@ -175,6 +175,7 @@ public abstract class AbstractBlockLocationServiceImpl {
       }
       location.setStatus(record.getStatus());
       location.setVehicleId(record.getVehicleId());
+      location.setTripDelays(record.getTripDelays());
 
       List<TimepointPredictionRecord> timepointPredictions = record.getTimepointPredictions();
       if (timepointPredictions != null && !timepointPredictions.isEmpty()) {

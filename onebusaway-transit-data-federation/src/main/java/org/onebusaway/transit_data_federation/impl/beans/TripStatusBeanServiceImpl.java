@@ -18,6 +18,7 @@
 package org.onebusaway.transit_data_federation.impl.beans;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -279,6 +280,12 @@ public class TripStatusBeanServiceImpl implements TripDetailsBeanService {
 
     bean.setScheduleDeviation(blockLocation.getScheduleDeviation());
     bean.setVehicleFeatures(blockLocation.getVehicleFeatures());
+
+    Map<String, Integer> tripDelays = new HashMap<>();
+    for (Map.Entry<AgencyAndId, Integer> entry : blockLocation.getTripDelays().entrySet()) {
+      tripDelays.put(AgencyAndIdLibrary.convertToString(entry.getKey()), entry.getValue());
+    }
+    bean.setTripDelays(tripDelays);
 
     BlockTripInstance activeTripInstance = blockLocation.getActiveTripInstance();
 
