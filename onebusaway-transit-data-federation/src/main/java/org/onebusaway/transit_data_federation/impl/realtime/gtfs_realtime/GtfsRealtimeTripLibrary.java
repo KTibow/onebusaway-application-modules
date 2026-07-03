@@ -944,6 +944,8 @@ public class GtfsRealtimeTripLibrary {
               best.scheduleDeviation = tripUpdate.getDelay();
               best.tripId = tripId;
               best.tripUpdateHasDelay = true;
+              // preserve per-trip delay for later output
+              record.putTripDelay(tripId, (int) tripUpdate.getDelay());
             }
             if (tripUpdate.hasTimestamp()) {
               best.timestamp = ensureMillis(tripUpdate.getTimestamp());

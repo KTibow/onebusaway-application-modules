@@ -16,7 +16,9 @@
  */
 package org.onebusaway.transit_data_federation.services.realtime;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import org.onebusaway.geospatial.model.CoordinatePoint;
 import org.onebusaway.gtfs.model.AgencyAndId;
 import org.onebusaway.realtime.api.EVehiclePhase;
@@ -108,6 +110,8 @@ public class BlockLocation {
   private ScheduleDeviationSamples scheduleDeviations = null;
 
   private AgencyAndId vehicleId;
+
+  private Map<AgencyAndId, Integer> tripDelays = new HashMap<>();
   
   private List<TimepointPredictionRecord> timepointPredictions;
 
@@ -480,6 +484,14 @@ public class BlockLocation {
 
   public void setVehicleId(AgencyAndId vehicleId) {
     this.vehicleId = vehicleId;
+  }
+
+  public Map<AgencyAndId, Integer> getTripDelays() {
+    return tripDelays;
+  }
+
+  public void setTripDelays(Map<AgencyAndId, Integer> tripDelays) {
+    this.tripDelays = tripDelays;
   }
 
   public List<TimepointPredictionRecord> getTimepointPredictions() {
