@@ -181,13 +181,18 @@ public class TripUpdatesForAgencyAction extends GtfsRealtimeActionSupport {
         // we only know route if we are on activeTrip
         // the block may interline!
         tripDesc.setRouteId(normalizeId(route.getId()));
-        tripUpdate.setDelay((int) tripStatus.getScheduleDeviation());
 
         // add extension for headsign support
         GtfsRealtimeOneBusAway.OneBusAwayTripUpdate.Builder obaTripUpdate =
                 GtfsRealtimeOneBusAway.OneBusAwayTripUpdate.newBuilder();
         obaTripUpdate.setTripHeadsign(activeTrip.getTripHeadsign());
         tripUpdate.setExtension(GtfsRealtimeOneBusAway.obaTripUpdate, obaTripUpdate.build());
+      }
+
+      // delay: from preserved upstream per-trip data, no fallback to heuristic
+      if (tripStatus.getTripDelays() != null
+          && tripStatus.getTripDelays().containsKey(activeTripId)) {
+        tripUpdate.setDelay(tripStatus.getTripDelays().get(activeTripId));
       }
 
       for (TimepointPredictionBean timepointPrediction : tripStatus.getTimepointPredictions()) {

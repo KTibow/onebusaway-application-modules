@@ -16,7 +16,9 @@
 package org.onebusaway.transit_data.model.trips;
 
 import java.io.Serializable;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.onebusaway.geospatial.model.CoordinatePoint;
 import org.onebusaway.realtime.api.OccupancyStatus;
@@ -103,6 +105,8 @@ public final class TripStatusBean implements Serializable {
   private double lastKnownOrientation = Double.NaN;
 
   private double scheduleDeviation;
+
+  private Map<String, Integer> tripDelays = new HashMap<>();
 
   private String vehicleId;
 
@@ -425,6 +429,14 @@ public void setPreviousStopDistanceFromVehicle(
 
   public void setScheduleDeviation(double scheduleDeviation) {
     this.scheduleDeviation = scheduleDeviation;
+  }
+
+  public Map<String, Integer> getTripDelays() {
+    return tripDelays;
+  }
+
+  public void setTripDelays(Map<String, Integer> tripDelays) {
+    this.tripDelays = tripDelays;
   }
 
   public String getVehicleId() {

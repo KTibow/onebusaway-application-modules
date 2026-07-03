@@ -17,7 +17,9 @@ package org.onebusaway.realtime.api;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import org.onebusaway.gtfs.model.AgencyAndId;
 
@@ -78,6 +80,8 @@ public class VehicleLocationRecord implements Serializable {
 
   private List<TimepointPredictionRecord> timepointPredictions;
 
+  private Map<AgencyAndId, Integer> tripDelays = new HashMap<>();
+
   private EVehiclePhase phase;
 
   private String status;
@@ -102,6 +106,7 @@ public class VehicleLocationRecord implements Serializable {
     this.serviceDate = r.serviceDate;
     this.tripId = r.tripId;
     this.vehicleId = r.vehicleId;
+    this.tripDelays = new HashMap<>(r.tripDelays);
     this.mutated = r.mutated;
 
     List<TimepointPredictionRecord> timepointPredictions = r.getTimepointPredictions();
@@ -262,6 +267,18 @@ public class VehicleLocationRecord implements Serializable {
 
   public void setCurrentOrientation(double currentOrientation) {
     this.currentOrientation = currentOrientation;
+  }
+
+  public Map<AgencyAndId, Integer> getTripDelays() {
+    return tripDelays;
+  }
+
+  public void setTripDelays(Map<AgencyAndId, Integer> tripDelays) {
+    this.tripDelays = tripDelays;
+  }
+
+  public void putTripDelay(AgencyAndId tripId, int delay) {
+    this.tripDelays.put(tripId, delay);
   }
 
   public List<TimepointPredictionRecord> getTimepointPredictions() {
